@@ -139,8 +139,8 @@ The `MetricExtractor` subclasses-based implementation keeps the constructor of T
 
 To add a new metric:
 
-1. Add the instance variable to `TaskStats` for such metric.
-1. Copy one of the subclasses of `MetricExtractor`, and rewrite its methods.
+1. Add the instance variable to `TaskStats` for such metric and generate accessors.
+1. Copy one of the subclasses of `MetricExtractor`, and rewrite its methods, ensuring that the #targetField matches the instance variable slot name.
 
 Done!
 
