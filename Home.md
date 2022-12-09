@@ -1,3 +1,13 @@
+## Load the baseline 
+... in a new Pharo 9.0 image as instructed in the README
+
+```Smalltalk
+Metacello new
+    baseline: 'OCDbgAnalysis';
+    repository: 'github://Pharo-XP-Tools/OCDbgAnalysis:main';
+    load.
+```
+
 ## Exporting JSON example
 Short version: use the #asJSON method (mostly).
 
@@ -105,3 +115,37 @@ Exporting collections is also supported
    withUserID:  'User-a1eff302-b2a0-0d00-b9ea-anotherID') } asJSON
 "Exports a json list with the results"
 ```
+
+## Dev Notes
+
+The classes that are exported to the JSON are the ones from the `OCDbgAnalysis-ExportModel` package.
+
+The main class is `ParticipantResult`. 
+There should be one per participant experience.
+`ParticipantResult` contains a list of all the task statistics and surveys.
+
+Another important class is TaskStats.
+`TaskStats` is the structure that holds the metrics for a given task (of a participant).
+Most of the instance variable corresponds to these metrics, and they are exported into the JSON.
+
+## Extracting metrics
+When a `TaskStats` object is created from the data, it executes all **MetricExtractors** to fill its instance variables.
+This means that an object of every subclass of `MetricExtractor` is instantiated and the extraction logic is executed.
+ (See subclasses of `MetricExtractor` for examples).
+
+The `MetricExtractor` subclasses-based implementation keeps the constructor of TaskStats simple, and it is easy to extend and maintain.
+
+## Adding more metrics and exporting
+
+To add a new metric:
+
+1. Add the instance variable to `TaskStats` for such metric.
+1. Copy one of the subclasses of `MetricExtractor`, and rewrite its methods.
+
+Done!
+
+New instance variables are not automatically added to the JSON.
+
+To include the variable in the JSON the field must be included in the class side method: `TaskStats>>#neoJsonMapping:` (See it to see the examples).
+
+ 
